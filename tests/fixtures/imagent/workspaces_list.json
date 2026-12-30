@@ -1,0 +1,20 @@
+{
+  "exitCode": 0,
+  "envelope": {
+    "apiVersion": 1,
+    "ok": true,
+    "data": {
+      "items": [
+        {
+          "id": 1,
+          "name": "Main"
+        },
+        {
+          "id": 2,
+          "name": "Second",
+          "description": "Another workspace."
+        }
+      ]
+    }
+  }
+}

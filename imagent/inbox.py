@@ -14,7 +14,7 @@ def add_args(workspace: str) -> list[str]:
     return ["inbox", "add", "--workspace", workspace, "-"]
 
 
-def send(workspace: str, paths: Sequence[str], run: Callable[..., Any] = cli.run) -> str:
+def add(workspace: str, paths: Sequence[str], run: Callable[..., Any] = cli.run) -> str:
     """Sends the files to the workspace's Inbox and returns a line saying what happened to them."""
     workspace = workspace.strip()
     if not workspace:
@@ -22,8 +22,22 @@ def send(workspace: str, paths: Sequence[str], run: Callable[..., Any] = cli.run
             "usage", "No workspace is named.",
             "Type the name of the workspace whose Inbox gets the images, as Imagent shows it.")
 
-    result = run(add_args(workspace), input="\n".join(paths) + "\n")
+    try:
+        result = run(add_args(workspace), input="\n".join(paths) + "\n")
+    except ImagentError as e:
+        if e.code != "workspace_not_found":
+            raise
+        raise ImagentError(e.code, e.message, _workspaces_hint(run) or e.hint, e.details) from None
     return describe(workspace, result)
+
+
+def _workspaces_hint(run: Callable[..., Any]) -> str | None:
+    """The names to choose from, in place of Imagent's hint: a command to type is no help inside ComfyUI."""
+    try:
+        names = [item["name"] for item in run(["workspaces", "list"])["items"]]
+    except ImagentError:
+        return None  # The wrong name is the error to show, not this.
+    return "Workspaces in this Imagent: " + ", ".join(names) if names else None
 
 
 def describe(workspace: str, result: dict) -> str:

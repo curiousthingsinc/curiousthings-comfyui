@@ -47,7 +47,7 @@ class SendToImagentInbox(io.ComfyNode):
         output = folder_paths.get_output_directory()
         paths = [os.path.join(output, item.subfolder, item.filename) for item in saved]
         try:
-            text = inbox.send(workspace, paths)
+            text = inbox.add(workspace, paths)
         except ImagentError as e:
             raise ImagentError(e.code, f"Saved to ComfyUI's output folder, but not sent to Imagent: {e.message}",
                                e.hint, e.details) from None
