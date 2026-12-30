@@ -11,7 +11,7 @@ from . import inbox
 from .cli import ImagentError
 
 
-class SendToImagentInbox(io.ComfyNode):
+class SendToInbox(io.ComfyNode):
     """Saves like Save Image, then sends what it saved: Save Image has no output to take its paths from."""
 
     @classmethod
@@ -19,20 +19,20 @@ class SendToImagentInbox(io.ComfyNode):
         # The workspace is typed, not picked: a list filled from Imagent would run its command line
         # whenever ComfyUI lists its nodes, and that starts Imagent when it is not running.
         return io.Schema(
-            node_id="ImagentSendToInbox",
-            display_name="Send to Imagent Inbox",
-            category="Curious Things/Imagent",
+            node_id="ImagentSendToInbox",  # Saved workflows find the node by it, so it stays.
+            display_name="Send to Inbox",
+            category="Curious Things",
             description=(
                 "Saves the images to ComfyUI's output folder, as Save Image does, and sends them to a workspace's "
-                "Inbox in Imagent, where you keep the ones you want."),
-            search_aliases=["imagent", "inbox", "save image", "send"],
+                "Inbox in the Curious Things app, where you keep the ones you want."),
+            search_aliases=["curious things", "inbox", "save image", "send"],
             inputs=[
                 io.Image.Input("images", tooltip="The images to save and send."),
                 io.String.Input(
                     "workspace", default="",
-                    tooltip="The workspace whose Inbox gets the images, by its name in Imagent."),
+                    tooltip="The workspace whose Inbox gets the images, by its name in the app."),
                 io.String.Input(
-                    "filename_prefix", default="Imagent",
+                    "filename_prefix", default="ComfyUI",
                     tooltip="The prefix for the saved files, as Save Image takes it: it may name a subfolder."),
             ],
             outputs=[io.String.Output(display_name="result")],
@@ -49,11 +49,11 @@ class SendToImagentInbox(io.ComfyNode):
         try:
             text = inbox.add(workspace, paths)
         except ImagentError as e:
-            raise ImagentError(e.code, f"Saved to ComfyUI's output folder, but not sent to Imagent: {e.message}",
+            raise ImagentError(e.code, f"Saved to ComfyUI's output folder, but not sent to the app: {e.message}",
                                e.hint, e.details) from None
         return io.NodeOutput(text, ui={"images": saved, "text": (text,)})
 
 
 class ImagentExtension(ComfyExtension):
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [SendToImagentInbox]
+        return [SendToInbox]

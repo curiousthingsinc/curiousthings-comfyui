@@ -25,7 +25,7 @@ TIMEOUT_SECONDS = 120
 # Without it, every run flashes a console window over ComfyUI's on Windows.
 _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
-_INSTALL_HINT = "Install Imagent from curiousthings.ai, or set IMAGENT_CLI to the path of imagent-cli.exe."
+_INSTALL_HINT = "Install the app from curiousthings.ai, or set IMAGENT_CLI to the path of its command line."
 
 
 class ImagentError(Exception):
@@ -54,7 +54,7 @@ def find_cli(
         if not exists(configured):
             raise ImagentError(
                 "cli_not_found", f"IMAGENT_CLI names a file that is not there: {configured}",
-                "Point IMAGENT_CLI at imagent-cli.exe, or remove it to use the one Imagent installs.")
+                "Point IMAGENT_CLI at the app's command line, or remove it to use the one the app installs.")
         return [configured]
 
     # The package's alias lives in WindowsApps and outlives the versioned install folder
@@ -68,7 +68,7 @@ def find_cli(
         if found:
             return [found]
 
-    raise ImagentError("cli_not_found", "Imagent's command line was not found.", _INSTALL_HINT)
+    raise ImagentError("cli_not_found", "The app's command line was not found.", _INSTALL_HINT)
 
 
 def run(
@@ -85,11 +85,11 @@ def run(
             command, input=input, capture_output=True, encoding="utf-8", errors="replace",
             timeout=timeout, creationflags=_NO_WINDOW if sys.platform == "win32" else 0)
     except FileNotFoundError:
-        raise ImagentError("cli_not_found", "Imagent's command line could not be started.", _INSTALL_HINT) from None
+        raise ImagentError("cli_not_found", "The app's command line could not be started.", _INSTALL_HINT) from None
     except subprocess.TimeoutExpired:
         raise ImagentError(
-            "timeout", f"Imagent did not answer within {timeout:g} seconds.",
-            "Open Imagent to see what it is waiting for.") from None
+            "timeout", f"The app did not answer within {timeout:g} seconds.",
+            "Open the app to see what it is waiting for.") from None
 
     return read_envelope(completed.stdout, completed.returncode, completed.stderr)
 
@@ -101,13 +101,13 @@ def read_envelope(stdout: str | None, exit_code: int, stderr: str | None = "") -
     except json.JSONDecodeError:
         said = (stderr or stdout or "").strip().splitlines()
         raise ImagentError(
-            "internal", f"Imagent's command line did not answer in JSON (exit code {exit_code}).",
+            "internal", f"The app's command line did not answer in JSON (exit code {exit_code}).",
             said[-1] if said else None) from None
 
     if not isinstance(envelope, dict) or envelope.get("apiVersion") != API_VERSION:
         raise ImagentError(
-            "api_version", "This Imagent speaks a different version of its command line than this node.",
-            "Update the Curious Things nodes in ComfyUI, or Imagent.")
+            "api_version", "This app speaks a different version of its command line than this node.",
+            "Update the Curious Things nodes in ComfyUI, or the app.")
 
     if envelope.get("ok"):
         return envelope.get("data")
@@ -115,5 +115,5 @@ def read_envelope(stdout: str | None, exit_code: int, stderr: str | None = "") -
     error = envelope.get("error") or {}
     raise ImagentError(
         error.get("code", "internal"),
-        error.get("message", f"Imagent's command line failed (exit code {exit_code})."),
+        error.get("message", f"The app's command line failed (exit code {exit_code})."),
         error.get("hint"), error.get("details"))

@@ -65,7 +65,7 @@ def test_a_workspace_imagent_does_not_have_comes_back_with_the_ones_it_has(fake_
         inbox.add("Mian", PATHS, run=answering(fake_cli, inbox="workspace_not_found", workspaces="workspaces_list"))
     assert raised.value.code == "workspace_not_found"
     assert str(raised.value) == (
-        'There is no workspace named "Mian". Did you mean "Main"?\nWorkspaces in this Imagent: Main, Second')
+        'There is no workspace named "Mian". Did you mean "Main"?\nWorkspaces: Main, Second')
 
 
 def test_the_wrong_name_is_still_the_error_when_the_workspaces_cannot_be_listed(fake_cli):

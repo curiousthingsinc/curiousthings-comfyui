@@ -20,7 +20,7 @@ def add(workspace: str, paths: Sequence[str], run: Callable[..., Any] = cli.run)
     if not workspace:
         raise ImagentError(
             "usage", "No workspace is named.",
-            "Type the name of the workspace whose Inbox gets the images, as Imagent shows it.")
+            "Type the name of the workspace whose Inbox gets the images, as the app shows it.")
 
     try:
         result = run(add_args(workspace), input="\n".join(paths) + "\n")
@@ -37,7 +37,7 @@ def _workspaces_hint(run: Callable[..., Any]) -> str | None:
         names = [item["name"] for item in run(["workspaces", "list"])["items"]]
     except ImagentError:
         return None  # The wrong name is the error to show, not this.
-    return "Workspaces in this Imagent: " + ", ".join(names) if names else None
+    return "Workspaces: " + ", ".join(names) if names else None
 
 
 def describe(workspace: str, result: dict) -> str:
@@ -46,7 +46,7 @@ def describe(workspace: str, result: dict) -> str:
     refused = [*result.get("notFiles", []), *result.get("unsupported", [])]
     if refused:
         raise ImagentError(
-            "not_sent", f"Imagent could not take {_count(len(refused), 'file')} into its Inbox: " + ", ".join(refused))
+            "not_sent", f"The app could not take {_count(len(refused), 'file')} into its Inbox: " + ", ".join(refused))
 
     parts = []
     if added := len(result.get("added", [])):
