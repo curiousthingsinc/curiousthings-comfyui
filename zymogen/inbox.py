@@ -6,7 +6,7 @@ from collections.abc import Callable, Sequence
 from typing import Any
 
 from . import cli
-from .cli import ImagentError
+from .cli import ZymogenError
 
 
 def add_args(workspace: str) -> list[str]:
@@ -18,24 +18,24 @@ def add(workspace: str, paths: Sequence[str], run: Callable[..., Any] = cli.run)
     """Sends the files to the workspace's Inbox and returns a line saying what happened to them."""
     workspace = workspace.strip()
     if not workspace:
-        raise ImagentError(
+        raise ZymogenError(
             "usage", "No workspace is named.",
             "Type the name of the workspace whose Inbox gets the images, as the app shows it.")
 
     try:
         result = run(add_args(workspace), input="\n".join(paths) + "\n")
-    except ImagentError as e:
+    except ZymogenError as e:
         if e.code != "workspace_not_found":
             raise
-        raise ImagentError(e.code, e.message, _workspaces_hint(run) or e.hint, e.details) from None
+        raise ZymogenError(e.code, e.message, _workspaces_hint(run) or e.hint, e.details) from None
     return describe(workspace, result)
 
 
 def _workspaces_hint(run: Callable[..., Any]) -> str | None:
-    """The names to choose from, in place of Imagent's hint: a command to type is no help inside ComfyUI."""
+    """The names to choose from, in place of Zymogen's hint: a command to type is no help inside ComfyUI."""
     try:
         names = [item["name"] for item in run(["workspaces", "list"])["items"]]
-    except ImagentError:
+    except ZymogenError:
         return None  # The wrong name is the error to show, not this.
     return "Workspaces: " + ", ".join(names) if names else None
 
@@ -45,7 +45,7 @@ def describe(workspace: str, result: dict) -> str:
     # Files this node has just saved are full paths of PNGs, so these mean something is wrong.
     refused = [*result.get("notFiles", []), *result.get("unsupported", [])]
     if refused:
-        raise ImagentError(
+        raise ZymogenError(
             "not_sent", f"The app could not take {_count(len(refused), 'file')} into its Inbox: " + ", ".join(refused))
 
     parts = []

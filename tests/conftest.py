@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 TESTS = Path(__file__).parent
-FIXTURES = TESTS / "fixtures" / "imagent"
+FIXTURES = TESTS / "fixtures" / "zymogen"
 
 
 class FakeCli:

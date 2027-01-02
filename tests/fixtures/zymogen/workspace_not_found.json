@@ -6,7 +6,7 @@
     "error": {
       "code": "workspace_not_found",
       "message": "There is no workspace named \"Mian\". Did you mean \"Main\"?",
-      "hint": "imagent-cli workspaces list",
+      "hint": "zymogen-cli workspaces list",
       "details": {
         "kind": "workspace",
         "name": "Mian",

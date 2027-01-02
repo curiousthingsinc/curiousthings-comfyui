@@ -1,4 +1,4 @@
-"""Stands in for imagent-cli: fake_cli.py <fixture.json> <record.json> <the CLI's own arguments...>
+"""Stands in for zymogen-cli: fake_cli.py <fixture.json> <record.json> <the CLI's own arguments...>
 
 Prints the fixture's envelope, indented as the real CLI prints it, exits with its exit code, and
 writes the arguments and stdin it was given to the record file for the test to read.

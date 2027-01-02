@@ -8,7 +8,7 @@ import folder_paths
 from comfy_api.latest import ComfyExtension, io, ui
 
 from . import inbox
-from .cli import ImagentError
+from .cli import ZymogenError
 
 
 class SendToInbox(io.ComfyNode):
@@ -16,10 +16,10 @@ class SendToInbox(io.ComfyNode):
 
     @classmethod
     def define_schema(cls) -> io.Schema:
-        # The workspace is typed, not picked: a list filled from Imagent would run its command line
-        # whenever ComfyUI lists its nodes, and that starts Imagent when it is not running.
+        # The workspace is typed, not picked: a list filled from Zymogen would run its command line
+        # whenever ComfyUI lists its nodes, and that starts Zymogen when it is not running.
         return io.Schema(
-            node_id="ImagentSendToInbox",  # Saved workflows find the node by it, so it stays.
+            node_id="ZymogenSendToInbox",  # Saved workflows find the node by it, so it stays.
             display_name="Send to Inbox",
             category="Curious Things",
             description=(
@@ -42,18 +42,18 @@ class SendToInbox(io.ComfyNode):
 
     @classmethod
     def execute(cls, images, workspace: str, filename_prefix: str) -> io.NodeOutput:
-        # Saved first, so an Imagent that is closed, unlicensed or switched off never costs a generation.
+        # Saved first, so a Zymogen that is closed, unlicensed or switched off never costs a generation.
         saved = ui.ImageSaveHelper.save_images(images, filename_prefix, io.FolderType.output, cls)
         output = folder_paths.get_output_directory()
         paths = [os.path.join(output, item.subfolder, item.filename) for item in saved]
         try:
             text = inbox.add(workspace, paths)
-        except ImagentError as e:
-            raise ImagentError(e.code, f"Saved to ComfyUI's output folder, but not sent to the app: {e.message}",
+        except ZymogenError as e:
+            raise ZymogenError(e.code, f"Saved to ComfyUI's output folder, but not sent to the app: {e.message}",
                                e.hint, e.details) from None
         return io.NodeOutput(text, ui={"images": saved, "text": (text,)})
 
 
-class ImagentExtension(ComfyExtension):
+class ZymogenExtension(ComfyExtension):
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
         return [SendToInbox]

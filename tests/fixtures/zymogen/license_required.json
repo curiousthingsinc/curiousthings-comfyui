@@ -5,8 +5,8 @@
     "ok": false,
     "error": {
       "code": "license_required",
-      "message": "This PC is not licensed to use Imagent.",
-      "hint": "Open Imagent and choose Buy Now.",
+      "message": "This PC is not licensed to use Zymogen.",
+      "hint": "Open Zymogen and choose Buy Now.",
       "details": {
         "license": "expired"
       }

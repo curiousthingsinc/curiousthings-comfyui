@@ -1,0 +1,12 @@
+{
+  "exitCode": 6,
+  "envelope": {
+    "apiVersion": 1,
+    "ok": false,
+    "error": {
+      "code": "host_unavailable",
+      "message": "Zymogen is not running, and this command line cannot find it to start it.",
+      "hint": "Open Zymogen once, then try again."
+    }
+  }
+}

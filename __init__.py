@@ -4,6 +4,6 @@
 async def comfy_entrypoint():
     # Imported here rather than at the top, so this file loads without ComfyUI: pytest imports it
     # as the package around the tests, and only ComfyUI has comfy_api and folder_paths.
-    from .imagent.nodes import ImagentExtension
+    from .zymogen.nodes import ZymogenExtension
 
-    return ImagentExtension()
+    return ZymogenExtension()

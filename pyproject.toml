@@ -1,7 +1,7 @@
 [project]
 name = "curiousthings"
 description = "Companion nodes for Curious Things apps."
-version = "0.1.2"
+version = "0.2.0"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 # Nothing beyond the standard library and what ComfyUI itself provides. A node that needs a package

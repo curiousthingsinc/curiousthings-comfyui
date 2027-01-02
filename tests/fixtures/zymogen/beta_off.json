@@ -5,8 +5,8 @@
     "ok": false,
     "error": {
       "code": "beta_off",
-      "message": "Command Line is a beta feature of Imagent, and it is turned off.",
-      "hint": "Turn on Command Line in Imagent's Settings › Beta Features.",
+      "message": "Command Line is a beta feature of Zymogen, and it is turned off.",
+      "hint": "Turn on Command Line in Zymogen's Settings › Beta Features.",
       "details": {
         "beta": "cli"
       }
